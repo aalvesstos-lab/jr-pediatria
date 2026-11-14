@@ -30,7 +30,6 @@ export function Footer({ embedded }: { embedded?: boolean } = {}) {
                 <p>Esta página não possui formulários e não coleta dados pessoais diretamente.</p>
                 <p>Ao clicar nos botões de WhatsApp, você será direcionado ao aplicativo para iniciar uma conversa com a equipe. Evite enviar dados clínicos da criança nesse primeiro contato.</p>
                 <p>Se ferramentas de medição (como Google Analytics) forem ativadas, os eventos registram apenas cliques em seções da página, sem dados pessoais ou de saúde.</p>
-                <p className="text-xs text-forest/60">Texto base a ser revisado e validado antes da publicação.</p>
               </div>
               <button type="button" onClick={() => dlg.current?.close()} className="mt-6 min-h-11 rounded-full bg-forest px-6 text-sm font-semibold text-bege-paper">Fechar</button>
             </dialog>
