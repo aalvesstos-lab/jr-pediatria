@@ -10,6 +10,27 @@
     <meta property="og:description" content="Um espaço de cuidado, escuta e orientação para acompanhar a saúde e o desenvolvimento do seu filho." />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#EFE6D6" />
+    <!-- Google tag (gtag.js) - Google Ads -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18505363253"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-18505363253', { 'allow_ad_personalization_signals': false });
+
+      // Conversão: clique em qualquer link de WhatsApp do site
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+        if (a) {
+          gtag('event', 'conversion', {
+            'send_to': 'AW-18505363253/cX3yCIykvcYdELXehfhE',
+            'value': 1.0,
+            'currency': 'BRL',
+            'transport_type': 'beacon'
+          });
+        }
+      });
+    </script>
   </head>
   <body>
     <div id="root"></div>
