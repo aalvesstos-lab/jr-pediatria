@@ -8,7 +8,7 @@ import { logoRatio, logoSrc } from '@/assets/logo'
 export function Footer({ embedded }: { embedded?: boolean } = {}) {
   const dlg = useRef<HTMLDialogElement>(null)
   const ig = instagramUrl()
-  const place = [doctor.address, doctor.city && doctor.state ? `${doctor.city} - ${doctor.state}` : doctor.city].filter(Boolean).join(', ')
+  const place = [doctor.address, doctor.city && doctor.state ? `Região do Aquarius · ${doctor.city} - ${doctor.state}` : doctor.city].filter(Boolean).join(', ')
   const reg = doctor.crm && doctor.state ? `CRM-${doctor.state} ${doctor.crm}${doctor.rqe ? ` · RQE ${doctor.rqe}` : ''}` : ''
   return (
     <footer className={embedded ? 'relative w-full bg-bege pt-4 text-center text-forest sm:pt-5' : 'bg-bege py-14 text-center text-forest'}>

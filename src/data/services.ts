@@ -8,27 +8,9 @@ export interface Service {
 }
 
 export const services: Service[] = [
-  {
-    id: 'consulta',
-    icon: 'stethoscope',
-    name: 'Consulta pediátrica',
-    description: 'Um encontro para ouvir a família, examinar a criança e tirar dúvidas.',
-    confirmed: false,
-  },
-  {
-    id: 'individualizadas',
-    icon: 'clipboard',
-    name: 'Orientações Individualizadas',
-    description: 'Recomendações fundamentadas em evidências científicas, construídas de acordo com as necessidades de cada criança e família.',
-    confirmed: false,
-  },
-  {
-    id: 'alem-da-consulta',
-    icon: 'book',
-    name: 'Pediatria além da consulta',
-    description: 'Materiais educativos e orientações por escrito para apoiar os pais nas dúvidas e desafios do dia a dia.',
-    confirmed: false,
-  },
+  { id: 'consulta', icon: 'stethoscope', name: 'Consulta pediátrica', description: 'Acompanhamento do crescimento e do desenvolvimento, do bebê ao adolescente, com exame cuidadoso e orientações por escrito.', confirmed: false },
+  { id: 'prenatal', icon: 'baby', name: 'Consulta pré-natal pediátrica', description: 'Conheça a pediatra ainda na gestação e tire dúvidas sobre os primeiros dias do bebê, amamentação e cuidados em casa.', confirmed: false },
+  { id: 'alem-da-consulta', icon: 'book', name: 'Pediatria além da consulta', description: 'Guias e orientações por escrito para apoiar os pais nas dúvidas do dia a dia.', confirmed: false },
 ]
 
 export const journey: { id: string; title: string; text: string; icon: string; confirmed: boolean }[] = [

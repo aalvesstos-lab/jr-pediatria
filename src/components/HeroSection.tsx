@@ -3,11 +3,11 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import { ArrowDown } from 'lucide-react'
 import { doctor } from '@/data/doctor'
 import { dur, ease, dist, stagger } from '@/lib/motion'
-import { photoDraCut } from '@/assets/dra3d'
-import { photoOffice } from '@/assets/office'
+import { photoDraCut, photoDraCutSet, draCutRatio } from '@/assets/dra3d'
+import { photoOffice, photoOfficeSet } from '@/assets/office'
 import { Blob, WhatsAppCTA } from './shared'
 
-const lines = ['Cuidar da infância', 'é estar presente', 'em cada descoberta.']
+const lines = ['Pediatria com', 'ciência e afeto,', 'sem pressa.']
 
 export function HeroSection() {
   const reduce = useReducedMotion()
@@ -41,9 +41,9 @@ export function HeroSection() {
   const rise = (i: number, d = 0.35) => reduce ? {} : { initial: { opacity: 0, y: dist.md }, animate: { opacity: 1, y: 0 }, transition: { duration: dur.base, ease, delay: d + i * stagger } }
 
   return (
-    <section ref={ref} id="inicio" className="snap-section relative h-dvh max-h-dvh overflow-hidden bg-bege">
+    <section ref={ref} id="inicio" className="snap-section relative !min-h-0 min-h-0 w-full flex-1 overflow-hidden bg-bege">
       <div aria-hidden="true" className="absolute inset-0">
-        <img src={photoOffice} alt="" className="h-full w-full object-cover object-center lg:object-right" />
+        <img src={photoOffice} srcSet={photoOfficeSet} sizes="100vw" alt="Ambiente de consultório pediátrico" fetchPriority="high" decoding="async" className="h-full w-full object-cover object-center lg:object-right" />
         <div className="absolute inset-0 bg-gradient-to-b from-bege/85 via-bege/65 to-bege/80 lg:bg-gradient-to-r lg:from-bege/95 lg:via-bege/60 lg:to-bege/10" />
       </div>
       <motion.div aria-hidden="true" style={reduce ? undefined : { y: bgY }} className="absolute inset-0" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2 }}>
@@ -55,7 +55,7 @@ export function HeroSection() {
         <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-3 sm:gap-5 lg:grid-cols-12 lg:grid-rows-1 lg:gap-8">
           <motion.div style={reduce ? undefined : { y: textY }} className="flex flex-col justify-center lg:col-span-7 lg:pr-10">
             <motion.p {...rise(0, 0.2)} className="mb-2 hidden text-[11px] font-semibold uppercase tracking-[0.3em] text-sage-deep sm:block lg:mb-5">
-              Pediatria com ciência e afeto.
+              Pediatra em São José dos Campos · região do Aquarius
             </motion.p>
             <h1 className="t-hero text-[clamp(1.75rem,7.6vw,2.6rem)] font-medium leading-[1.04] text-forest sm:text-[clamp(2.2rem,6vw,3.4rem)]">
               {lines.map((l, i) => (
@@ -67,7 +67,7 @@ export function HeroSection() {
               ))}
             </h1>
             <motion.p {...rise(4, 0.5)} className="mt-2 max-w-lg text-[13px] leading-snug text-forest/80 sm:mt-4 sm:text-lg sm:leading-relaxed lg:mt-6">
-              Consultas individualizadas e sem pressa. Acompanhamento longitudinal, desde o pré-natal até a adolescência.
+              Consultas particulares de 50 minutos, com tempo para ouvir, examinar com calma e orientar por escrito. Do pré-natal à adolescência.
             </motion.p>
             <motion.div {...rise(6, 0.6)} className="mt-3 hidden flex-row items-center gap-3 sm:mt-5 lg:mt-8 lg:flex">
               <WhatsAppCTA source="hero" event="cta_principal">Agendar consulta</WhatsAppCTA>
@@ -122,6 +122,10 @@ function Dra3D({ reduce }: { reduce: boolean }) {
         <div className="absolute inset-x-0 bottom-12 flex h-[calc(104%-3rem)] justify-center sm:bottom-16 sm:h-[calc(104%-4rem)]">
           <motion.img
             src={photoDraCut}
+            srcSet={photoDraCutSet}
+            sizes="(max-width: 1023px) 62vw, 420px"
+            width={864}
+            height={Math.round(864 / draCutRatio)}
             alt="Retrato da Dra. Jade Rodrigues, pediatra"
             fetchPriority="high"
             draggable={false}

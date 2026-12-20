@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { MapPin, Plus } from 'lucide-react'
 import { faq } from '@/data/faq'
-import { doctor, track } from '@/data/doctor'
+import { MAPS_URL, track } from '@/data/doctor'
 import { cn } from '@/lib/utils'
 import { iconMap } from '@/lib/icons'
 import { Reveal, SectionLabel, SplitTitle, show } from './shared'
@@ -21,9 +21,9 @@ export function FAQSection() {
               <MapPin size={20} strokeWidth={1.6} className="mt-0.5 shrink-0 text-sage-deep" aria-hidden="true" />
               <div>
                 <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-sage-deep">Endereço</p>
-                <p className="text-sm leading-relaxed sm:text-base">Av. Cassiano Ricardo, 1300, Loja 4 (Dentro da Amo Vacinas)</p>
+                <p className="text-sm leading-relaxed sm:text-base">Av. Cassiano Ricardo, 1300, Loja 4 – Jardim Alvorada (região do Aquarius), São José dos Campos/SP, CEP 12240-540. Dentro da Amo Vacinas.</p>
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Av. Cassiano Ricardo, 1300, Loja 4, ${doctor.city ?? 'São José dos Campos'}, ${doctor.state ?? 'SP'}`)}`}
+                  href={MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => track('cta_maps', { source: 'faq' })}

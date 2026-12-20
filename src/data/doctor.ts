@@ -2,7 +2,6 @@
 // previewMode=true mostra conteúdo sugerido (pendente de validação) para revisão.
 // Antes de publicar: preencher os dados reais e mudar previewMode para false.
 
-import { photoFinal, photoHero, photoProfile } from '@/assets/photos'
 
 export interface DoctorConfig {
   previewMode: boolean
@@ -52,13 +51,13 @@ export const doctor: DoctorConfig = {
   ],
   credentials: [],
   // Fotos de referência de banco de imagens (não são da Dra. Jade). Trocar pelas fotos reais e remover reference.
-  photos: { hero: photoHero, profile: photoProfile, final: photoFinal, heroPosition: '50% 25%', profilePosition: '50% 30%', finalPosition: '34% 50%', reference: true },
+  photos: {},
 }
 
 export function whatsappLink(source: string): string {
   // Botões "Agendar consulta" levam a mensagem de agendamento; os demais, a de informações.
   const agendar = ['hero', 'header', 'header-mobile', 'cta-final'].includes(source)
-  const text = encodeURIComponent(agendar ? 'Olá Dra Jade, gostaria de agendar uma consulta' : 'Olá Dra Jade, gostaria de informações sobre')
+  const text = encodeURIComponent(agendar ? 'Olá, Dra. Jade! Gostaria de agendar uma consulta.' : 'Olá, Dra. Jade! Gostaria de informações sobre o atendimento.')
   const number = (doctor.whatsapp ?? '').replace(/\D/g, '')
   const base = number ? `https://wa.me/${number}` : 'https://wa.me/'
   // utm_source identifica apenas a seção do botão; nenhum dado pessoal ou de saúde.
@@ -73,3 +72,6 @@ export function track(event: string, params: Record<string, string> = {}) {
 
 export const instagramUrl = () =>
   doctor.instagram ? `https://instagram.com/${doctor.instagram.replace('@', '')}` : undefined
+
+// Perfil da Dra. no Google Maps (avaliações e rota)
+export const MAPS_URL = 'https://www.google.com/maps?cid=16153649926760483194'

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Header } from '@/components/Header'
 import { HeroSection } from '@/components/HeroSection'
+import { TrustStrip } from '@/components/TrustStrip'
 import { CareManifesto } from '@/components/CareManifesto'
 import { DoctorProfile } from '@/components/DoctorProfile'
 import { ServicesSection } from '@/components/ServicesSection'
@@ -23,7 +24,10 @@ export default function App() {
       <ScrollProgress />
       <Header />
       <main>
-        <HeroSection />
+        <div className="flex h-dvh max-h-dvh flex-col">
+          <HeroSection />
+          <TrustStrip />
+        </div>
         <CareManifesto />
         <DoctorProfile />
         <ServicesSection />

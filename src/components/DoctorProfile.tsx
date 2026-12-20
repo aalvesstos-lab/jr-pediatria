@@ -22,7 +22,7 @@ export function DoctorProfile() {
             <div className="mt-[clamp(0.75rem,2.6svh,1.75rem)] space-y-[clamp(0.5rem,1.6svh,1rem)] text-[13.5px] leading-[1.5] text-forest/85 max-[360px]:text-[12.5px] max-[360px]:leading-[1.4] sm:text-base sm:leading-relaxed">
               <p>Sou médica desde 2019, formada pelo Centro Universitário UniAtenas, em Paracatu (MG). Fiz residência em Pediatria no Hospital Regional de Taguatinga (DF), vinculada à Escola Superior de Ciências da Saúde (ESCS).</p>
               <p>Boa parte da minha trajetória foi construída na emergência pediátrica, onde aprendi a agir com calma e precisão nos momentos em que a família mais precisa. Hoje levo essa experiência para o consultório, com outro jeito de cuidar: consultas sem pressa, com tempo para ouvir, orientar e acompanhar cada criança de perto, desde a gestação até a adolescência.</p>
-              <p>Atendo em consultório particular em São José dos Campos (SP).</p>
+              <p>Atendo em consultório particular no Jardim Alvorada, região do Aquarius, em São José dos Campos, dentro da Amo Vacinas.</p>
             </div>
           </Reveal>
           {creds.length > 0 && (

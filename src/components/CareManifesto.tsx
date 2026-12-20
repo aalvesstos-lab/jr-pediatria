@@ -24,6 +24,9 @@ export function CareManifesto() {
               O cuidado pediátrico vai além de acompanhar medidas e etapas. É também <strong className="font-semibold text-bege-paper"><Mark color="bg-sage/35">ouvir, orientar e compreender</Mark></strong> as necessidades de cada criança e de sua família.
             </p>
           </Reveal>
+          <Reveal delay={0.18}>
+            <p className="mt-6 max-w-xl font-display text-xl italic leading-snug text-sage sm:text-2xl">Cuidar da infância é estar presente em cada descoberta.</p>
+          </Reveal>
           <Reveal delay={0.24}>
             <ul className="mt-9 flex gap-7">
               {[[Ear, 'Ouvir'], [Compass, 'Orientar'], [Heart, 'Compreender']].map(([Icon, t]) => {
