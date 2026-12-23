@@ -9,6 +9,7 @@ import { AppointmentSection } from '@/components/AppointmentSection'
 import { LocationSection } from '@/components/LocationSection'
 import { FAQSection } from '@/components/FAQSection'
 import { FinalCTA } from '@/components/FinalCTA'
+import { CookieBanner } from '@/components/CookieBanner'
 import { FloatingWhatsApp, ScrollProgress, SectionDots } from '@/components/shared'
 
 export default function App() {
@@ -38,6 +39,7 @@ export default function App() {
       </main>
       <SectionDots />
       <FloatingWhatsApp visible={floating} />
+      <CookieBanner />
     </>
   )
 }

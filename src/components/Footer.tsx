@@ -30,6 +30,8 @@ export function Footer({ embedded }: { embedded?: boolean } = {}) {
                 <p>Esta página não possui formulários e não coleta dados pessoais diretamente.</p>
                 <p>Ao clicar nos botões de WhatsApp, você será direcionado ao aplicativo para iniciar uma conversa com a equipe. Evite enviar dados clínicos da criança nesse primeiro contato.</p>
                 <p>Este site usa a tag do Google Ads para medir quantas pessoas clicam nos botões de WhatsApp, o que ajuda a avaliar os anúncios. Essa medição pode usar cookies do Google e registra apenas o clique no botão, sem dados pessoais ou de saúde. Você pode bloquear cookies nas configurações do seu navegador.</p>
+                <p>Se você aceitar o aviso de cookies, também usamos o Pixel da Meta (Instagram e Facebook) para medir quantas pessoas visitam o site e clicam nos botões de WhatsApp a partir dos nossos anúncios. Não enviamos nome, telefone, e-mail nem dados de saúde, e não usamos o Pixel para remarketing nem para criar públicos. Se você recusar, o Pixel não é carregado. O site guarda sua escolha no navegador e, quando você chega por um anúncio, lembra durante a visita de qual anúncio veio, apenas para acrescentar essa informação à mensagem de WhatsApp.</p>
+                <p><button type="button" onClick={() => { dlg.current?.close(); window.dispatchEvent(new Event('cookies:abrir')) }} className="font-semibold underline underline-offset-4">Alterar minha escolha de cookies</button></p>
               </div>
               <button type="button" onClick={() => dlg.current?.close()} className="mt-6 min-h-11 rounded-full bg-forest px-6 text-sm font-semibold text-bege-paper">Fechar</button>
             </dialog>

@@ -80,8 +80,55 @@
         }
       });
     </script>
-    <script type="module" crossorigin src="./assets/index-BjJyikYM.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BiLTtnuq.css">
+    <!-- Meta Pixel (só carrega após o "Aceitar" do aviso de cookies) + origem da visita no WhatsApp -->
+    <script>
+    (function () {
+      var ID = '2340138373599978', KEY = 'cookies_meta';
+      function loadPixel() {
+        if (window.fbq) return;
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+        document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', ID);
+        fbq('track', 'PageView');
+      }
+      // Chamado pelo aviso de cookies: 'sim' carrega o Pixel; 'nao' não carrega nada.
+      window.metaConsent = function (v) {
+        var antes = null;
+        try { antes = localStorage.getItem(KEY); localStorage.setItem(KEY, v); } catch (e) {}
+        if (v === 'sim') loadPixel();
+        else if (antes === 'sim') location.reload(); // quem desfaz o aceite: recarrega para descarregar o Pixel
+      };
+      var salvo = null;
+      try { salvo = localStorage.getItem(KEY); } catch (e) {}
+      if (salvo === 'sim') loadPixel();
+
+      // Origem da visita (anúncio Meta ou Google), guardada só na sessão
+      var p = new URLSearchParams(location.search);
+      var o = (p.get('utm_source') || (p.get('gclid') ? 'google' : '')).toLowerCase();
+      try { if (o === 'meta' || o === 'google') sessionStorage.setItem('origem', o); } catch (e) {}
+      function origem() { try { return sessionStorage.getItem('origem') || ''; } catch (e) { return ''; } }
+      var sufixos = { meta: ' (Vi o site pelo Instagram)', google: ' (Vi o site pelo Google)' };
+
+      document.addEventListener('click', function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[href*="wa.me"]');
+        if (!a) return;
+        var u = new URL(a.href);
+        if (window.fbq) fbq('track', 'Contact', { content_name: u.searchParams.get('utm_content') || 'site' });
+        var suf = sufixos[origem()];
+        if (suf) {
+          // texto original de cada botão fica guardado: cliques repetidos não duplicam a frase
+          if (a.getAttribute('data-texto-original') === null) a.setAttribute('data-texto-original', u.searchParams.get('text') || '');
+          u.searchParams.set('text', a.getAttribute('data-texto-original') + suf);
+          a.href = u.toString();
+        }
+      }, true);
+    })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-mqSTn5-Q.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-iPWOTa8H.css">
   </head>
   <body>
     <div id="root"></div>
