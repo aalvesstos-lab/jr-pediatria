@@ -1,12 +1,17 @@
 import { Mail, MessageCircle, ShieldCheck } from 'lucide-react'
 import { InstagramIcon } from './shared'
 import { doctor, instagramUrl, track, whatsappLink } from '@/data/doctor'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { Signature } from './Header'
 import { logoRatio, logoSrc } from '@/assets/logo'
 
 export function Footer({ embedded }: { embedded?: boolean } = {}) {
   const dlg = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const abrir = () => dlg.current?.showModal()
+    window.addEventListener('privacidade:abrir', abrir)
+    return () => window.removeEventListener('privacidade:abrir', abrir)
+  }, [])
   const ig = instagramUrl()
   const place = [doctor.address, doctor.city && doctor.state ? `Região do Aquarius · ${doctor.city} - ${doctor.state}` : doctor.city].filter(Boolean).join(', ')
   const reg = doctor.crm && doctor.state ? `CRM-${doctor.state} ${doctor.crm}${doctor.rqe ? ` · RQE ${doctor.rqe}` : ''}` : ''

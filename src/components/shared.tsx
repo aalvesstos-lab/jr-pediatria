@@ -133,7 +133,7 @@ export function FloatingWhatsApp({ visible }: { visible: boolean }) {
       onClick={() => track('cta_whatsapp_flutuante', { source: 'flutuante' })}
       aria-label="Falar com a equipe da Dra. Jade pelo WhatsApp"
       className={cn(
-        'fixed bottom-[calc(var(--cookie-h,0px)+1rem)] right-4 z-[70] flex h-12 w-12 items-center justify-center rounded-full bg-forest text-bege-paper shadow-md transition-all duration-300 hover:bg-[#2a3a31] sm:bottom-6 sm:right-6',
+        'fixed bottom-[calc(var(--cookie-h,0px)+1rem)] right-4 z-[70] flex h-12 w-12 items-center justify-center rounded-full bg-forest text-bege-paper shadow-md transition-all duration-300 hover:bg-[#2a3a31] sm:bottom-[calc(var(--cookie-h,0px)+1.5rem)] sm:right-6',
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0',
       )}
     >

@@ -25,7 +25,7 @@ export default function App() {
       <ScrollProgress />
       <Header />
       <main>
-        <div className="flex h-dvh max-h-dvh flex-col">
+        <div className="flex flex-col" style={{ height: 'calc(100dvh - var(--cookie-h, 0px))' }}>
           <HeroSection />
           <TrustStrip />
         </div>
